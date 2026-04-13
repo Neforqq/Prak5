@@ -1,18 +1,15 @@
 package university;
 
-public class Staff {
+public class Staff extends Person {
 
     private String position;
-    private String fullName;
     private String workArea;
-    private int schedule;
     private float experience;
 
-    public Staff(String position, String fullName, String workArea, int schedule, float experience) {
+    public Staff(String fullName, int schedule, String position, String workArea, float experience) {
+        super(fullName, schedule);
         this.position = position;
-        this.fullName = fullName;
         this.workArea = workArea;
-        this.schedule = schedule;
         this.experience = experience;
     }
 
@@ -20,6 +17,7 @@ public class Staff {
         this.experience += years;
     }
 
+    @Override
     public void work() {
         System.out.println(fullName + " is working in " + workArea);
     }

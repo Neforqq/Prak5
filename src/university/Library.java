@@ -1,10 +1,11 @@
 package university;
 
-public class Library {
+public class Library extends Service {
 
     private int books;
 
-    public Library(int books, String catalog, int schedule, int places, boolean readingRoom) {
+    public Library(String name, int books) {
+        super(name);
         this.books = books;
     }
 
@@ -22,6 +23,11 @@ public class Library {
 
     public void registerVisit(Student student) {
         System.out.println(student + " visited library");
+    }
+
+    @Override
+    public void execute() {
+        System.out.println("Library service is working");
     }
 
     @Override

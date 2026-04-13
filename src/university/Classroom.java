@@ -1,27 +1,33 @@
 package university;
 
-public class Classroom {
+public class Classroom extends Room {
 
-    private int number;
     private String type;
-    private int capacity;
     private String equipment;
     private int status;
 
-    public Classroom(int number, String type, int capacity, String equipment, int status) {
-        this.number = number;
+    public Classroom(int number, int capacity, String type, String equipment, int status) {
+        super(number, capacity);
         this.type = type;
-        this.capacity = capacity;
         this.equipment = equipment;
         this.status = status;
     }
 
+    @Override
     public void occupy() {
         status = 1;
+        System.out.println("Classroom " + number + " occupied");
     }
 
+    @Override
     public void free() {
         status = 0;
+        System.out.println("Classroom " + number + " free");
+    }
+
+    @Override
+    public void use() {
+        System.out.println("Classroom " + number + " is used for lessons");
     }
 
     void maintenanceCheck() {

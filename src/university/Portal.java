@@ -1,5 +1,6 @@
 package university;
-public class Portal {
+
+public class Portal extends Service {
 
     private String login;
     private int access;
@@ -7,7 +8,8 @@ public class Portal {
     private int courseAccess;
     private String[] alerts;
 
-    public Portal(String login, int access, String schedule, int courseAccess, String[] alerts) {
+    public Portal(String name, String login, int access, String schedule, int courseAccess, String[] alerts) {
+        super(name);
         this.login = login;
         this.access = access;
         this.schedule = schedule;
@@ -20,9 +22,16 @@ public class Portal {
     }
 
     public void sendMessage() {
+        System.out.println("Message sent from " + login);
     }
 
     void viewGrades() {
+        System.out.println("Viewing grades...");
+    }
+
+    @Override
+    public void execute() {
+        System.out.println("Portal service is working");
     }
 
     @Override

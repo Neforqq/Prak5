@@ -1,37 +1,54 @@
 package university;
 
+import java.util.ArrayList;
+
 public class Main {
 
     public static void main(String[] args) {
 
-        Student s1 = new Student("Ivan Ivanov", 1, "IT", "TO-21", "денна");
-        Student s2 = new Student("Petro Petrov", 2, "IT", "TO-22", "денна");
+        Student s1 = new Student("Ivan Ivanov", 1, 1, "IT", "TO-21", "денна");
+        Teacher t1 = new Teacher("Dr. Smith", 2, "IT", 1, 10, "123");
+        Staff st1 = new Staff("Admin User", 3, "Manager", "Office", 5);
 
-        Teacher t1 = new Teacher("Dr. Smith", "IT", 1, 10, "123");
+        ArrayList<Person> people = new ArrayList<>();
+        people.add(s1);
+        people.add(t1);
+        people.add(st1);
 
-        EducationalInstitution uni =
-                new EducationalInstitution("University", "state", 1000, 100, "Odessa");
+        System.out.println("=== PERSON WORK ===");
+        for (Person p : people) {
+            p.work();
+        }
 
-        uni.addStudent(s1);
-        uni.addStudent(s2);
-        uni.addTeacher(t1);
+        Classroom c1 = new Classroom(101, 30, "Lecture", "Projector", 0);
+        Dormitory d1 = new Dormitory(201, 3, 2, true, 1);
 
-        s1.addGrade(75);
-        s1.addAttendance(80);
+        ArrayList<Room> rooms = new ArrayList<>();
+        rooms.add(c1);
+        rooms.add(d1);
 
-        s2.addGrade(55);
-        s2.addAttendance(60);
+        System.out.println("\n=== ROOM USAGE ===");
+        for (Room r : rooms) {
+            r.use();
+        }
 
-        System.out.println("Students:");
-        uni.showStudents();
+        Library lib = new Library("Main Library", 100);
+        Portal portal = new Portal("Student Portal", "user1", 1, "schedule", 2, new String[]{"alert"});
+        CanteenMenu menu = new CanteenMenu("Canteen", 20240401, new String[]{"Soup"}, new int[]{200}, 1, 50);
 
-        System.out.println("\nTeachers:");
-        uni.showTeachers();
+        ArrayList<Service> services = new ArrayList<>();
+        services.add(lib);
+        services.add(portal);
+        services.add(menu);
 
-        System.out.println("\nStudent checks:");
-        System.out.println(s1 + " | passing = " + s1.isPassing());
-        System.out.println(s2 + " | passing = " + s2.isPassing());
+        System.out.println("\n=== SERVICES ===");
+        for (Service s : services) {
+            s.execute();
+        }
 
-        System.out.println("\n" + uni);
+        System.out.println("\n=== PACKAGE METHODS ===");
+        t1.teach();
+        st1.internalReport();
+        c1.maintenanceCheck();
     }
 }

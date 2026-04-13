@@ -1,23 +1,20 @@
 package university;
 
-public class Student {
+public class Student extends Person {
 
-    private String fullName;
     private int studentId;
     private String faculty;
     private String group;
     private String studyForm;
-
     private int grade;
     private int attendance;
 
-    public Student(String fullName, int studentId, String faculty, String group, String studyForm) {
-        this.fullName = fullName;
+    public Student(String fullName, int schedule, int studentId, String faculty, String group, String studyForm) {
+        super(fullName, schedule);
         this.studentId = studentId;
         this.faculty = faculty;
         this.group = group;
         this.studyForm = studyForm;
-
         this.grade = 0;
         this.attendance = 0;
     }
@@ -37,8 +34,11 @@ public class Student {
     public void study() {
         System.out.println(fullName + " is studying");
     }
-
-    @Override
+        @Override
+        public void work() {
+            System.out.println(fullName + " is studying (student work)");
+        }
+            @Override
     public String toString() {
         return "Student: " + fullName +
                 ", group=" + group +

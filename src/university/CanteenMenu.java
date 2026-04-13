@@ -1,5 +1,6 @@
 package university;
-public class CanteenMenu {
+
+public class CanteenMenu extends Service {
 
     private int date;
     private String[] menu;
@@ -7,7 +8,8 @@ public class CanteenMenu {
     private int options;
     private int price;
 
-    public CanteenMenu(int date, String[] menu, int[] calories, int options, int price) {
+    public CanteenMenu(String name, int date, String[] menu, int[] calories, int options, int price) {
+        super(name);
         this.date = date;
         this.menu = menu;
         this.calories = calories;
@@ -20,9 +22,16 @@ public class CanteenMenu {
     }
 
     public void buyFood() {
+        System.out.println("Food purchased");
     }
 
     void showMenu() {
+        System.out.println("Showing menu for date: " + date);
+    }
+
+    @Override
+    public void execute() {
+        System.out.println("Canteen service is working");
     }
 
     @Override
