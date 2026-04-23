@@ -18,5 +18,9 @@ public abstract class Room {
         System.out.println("Room " + number + " is free");
     }
 
+   public static void printInfo() {
+        System.out.println("Room.printInfo()");
+    }
+
     public abstract void use();
 }

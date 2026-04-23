@@ -14,5 +14,9 @@ public abstract class Person {
         System.out.println("Person: " + fullName);
     }
 
+    public static void printInfo() {
+        System.out.println("Person.printInfo()");
+    }
+
     public abstract void work(); 
 }

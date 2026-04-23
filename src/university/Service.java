@@ -8,5 +8,9 @@ public abstract class Service {
         this.name = name;
     }
 
+    public static void printInfo() {
+        System.out.println("Service.printInfo()");
+    }
+
     public abstract void execute();
 }

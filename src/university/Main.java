@@ -50,5 +50,27 @@ public class Main {
         t1.teach();
         st1.internalReport();
         c1.maintenanceCheck();
+
+        System.out.println("\n===  INFO  ===");
+
+        Student s2 = ObjectFactory.createStudent();
+        Teacher t2 = ObjectFactory.createTeacher();
+        Classroom c2 = ObjectFactory.createClassroom();
+        Library lib2 = ObjectFactory.createLibrary();
+
+        DataStorage.addPerson(s2);
+        DataStorage.addPerson(t2);
+        DataStorage.addRoom(c2);
+        DataStorage.addService(lib2);
+
+        s2.work();
+        t2.work();
+        c2.use();
+        lib2.execute();
+
+        Person.printInfo();
+        Room.printInfo();
+        Service.printInfo();
     }
+
 }
